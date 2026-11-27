@@ -1,13 +1,14 @@
 # Koleksi 3 Telegram Bot Independen (Python)
 
-Repository ini berisi 3 aplikasi Telegram Bot terpisah dengan tingkat kompleksitas bertahap: **Pemula (Beginner)**, **Menengah (Intermediate)**, dan **Profesional (Advanced)**. Ketiganya berjalan independen menggunakan metode **Long Polling**, masing-masing dengan folder, konfigurasi `.env`, token BotFather, virtual environment, dokumentasi, pengujian unit, dan database tersendiri.
+Repository ini berisi 4 aplikasi Telegram Bot terpisah: **Pemula (Beginner)**, **Menengah (Intermediate)**, **Profesional (Advanced)**, serta **Bot Inventaris Pertanian (Local Knowledge Auto-Reply)**. Semua bot berjalan independen menggunakan metode **Long Polling**, masing-masing dengan folder, konfigurasi `.env`, token BotFather, virtual environment, dokumentasi, pengujian unit, dan database tersendiri.
 
 ```text
 botpy/
 ├── README.md                  (Ringkasan proyek, fitur, dan tech stack)
 ├── bot_beginner/              (Level 1: Bot stateless dasar)
 ├── bot_intermediate/          (Level 2: SQLite, validasi admin, log, broadcast)
-└── bot_advanced/              (Level 3: Modular, RBAC, queue, scheduler, backup)
+├── bot_advanced/              (Level 3: Modular, RBAC, queue, scheduler, backup)
+└── bot_agri_inventory/        (Level 4/Khusus: Auto-reply Q&A inventaris pertanian & local KB)
 ```
 
 ---
@@ -65,7 +66,7 @@ botpy/
 Masuk ke folder bot yang dipilih (masing-masing mandiri):
 
 ```powershell
-cd bot_beginner   # atau bot_intermediate / bot_advanced
+cd bot_beginner   # atau bot_intermediate / bot_advanced / bot_agri_inventory
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -81,3 +82,4 @@ python bot.py
 | **Bot 1 (Beginner)** | [bot_beginner/README.md](bot_beginner/README.md) | [panduan-bot-beginner.pdf](bot_beginner/docs/panduan-bot-beginner.pdf) |
 | **Bot 2 (Intermediate)** | [bot_intermediate/README.md](bot_intermediate/README.md) | [panduan-bot-intermediate.pdf](bot_intermediate/docs/panduan-bot-intermediate.pdf) |
 | **Bot 3 (Advanced)** | [bot_advanced/README.md](bot_advanced/README.md) | [panduan-bot-advanced.pdf](bot_advanced/docs/panduan-bot-advanced.pdf) |
+| **Bot 4 (Agri Inventory Q&A)** | [bot_agri_inventory/README.md](bot_agri_inventory/README.md) | - |

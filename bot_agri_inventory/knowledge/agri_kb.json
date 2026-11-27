@@ -1,0 +1,663 @@
+{
+  "categories": [
+    "Pupuk",
+    "Benih",
+    "Pestisida",
+    "Alsintan",
+    "SOP Gudang"
+  ],
+  "synonyms": {
+    "stok": [
+      "persediaan",
+      "sisa",
+      "jumlah",
+      "inventory",
+      "inventaris",
+      "ada",
+      "tersedia",
+      "berapa"
+    ],
+    "pupuk": [
+      "hara",
+      "nutrisi",
+      "abmix",
+      "rabuk"
+    ],
+    "benih": [
+      "bibit",
+      "biji",
+      "varietas",
+      "tanam"
+    ],
+    "pestisida": [
+      "racun",
+      "obat",
+      "insektisida",
+      "fungisida",
+      "herbisida",
+      "hama",
+      "gulma",
+      "jamur"
+    ],
+    "alsintan": [
+      "alat",
+      "mesin",
+      "peralatan",
+      "perkakas",
+      "traktor",
+      "sprayer",
+      "pompa"
+    ],
+    "simpan": [
+      "penyimpanan",
+      "gudang",
+      "taruh",
+      "lembab",
+      "menggumpal",
+      "rak",
+      "palet"
+    ],
+    "kadaluarsa": [
+      "kedaluwarsa",
+      "expired",
+      "exp",
+      "basi",
+      "rusak",
+      "fifo",
+      "fefo"
+    ],
+    "rusak": [
+      "pecah",
+      "bocor",
+      "macet",
+      "servis",
+      "perbaikan",
+      "maintenance",
+      "rawat"
+    ],
+    "keluar": [
+      "ambil",
+      "pakai",
+      "distribusi",
+      "pengeluaran",
+      "bon"
+    ],
+    "masuk": [
+      "terima",
+      "datang",
+      "restock",
+      "pembelian",
+      "pengadaan",
+      "beli"
+    ],
+    "laporan": [
+      "rekap",
+      "report",
+      "ringkasan",
+      "rekapitulasi"
+    ],
+    "minimum": [
+      "stok minimum",
+      "batas bawah",
+      "ambang minimum"
+    ],
+    "maksimum": [
+      "stok maksimum",
+      "kapasitas stok",
+      "batas atas"
+    ],
+    "opname": [
+      "hitung fisik",
+      "cek fisik",
+      "stock take",
+      "stock opname"
+    ],
+    "supplier": [
+      "pemasok",
+      "vendor",
+      "distributor",
+      "penyalur"
+    ],
+    "keamanan": [
+      "keselamatan",
+      "k3",
+      "apd",
+      "alat pelindung diri"
+    ],
+    "kelembapan": [
+      "humidity",
+      "lembab",
+      "kadar air"
+    ],
+    "kecambah": [
+      "perkecambahan",
+      "daya tumbuh",
+      "uji tumbuh"
+    ],
+    "servis": [
+      "service",
+      "perbaikan",
+      "pemeliharaan",
+      "maintenance"
+    ],
+    "transaksi": [
+      "riwayat",
+      "mutasi",
+      "aktivitas",
+      "log"
+    ],
+    "karantina": [
+      "isolasi",
+      "pemisahan",
+      "barang tidak layak"
+    ],
+    "pembelian": [
+      "belanja",
+      "pengadaan",
+      "order",
+      "pesan barang"
+    ]
+  },
+  "initial_inventory": [
+    {
+      "code": "PPK-UREA-01",
+      "name": "Pupuk Urea Subsidi 50kg",
+      "category": "Pupuk",
+      "unit": "karung",
+      "quantity": 45.0,
+      "min_stock": 15.0,
+      "location": "Gudang A - Rak 1 (Palet Kayu)",
+      "expiry_date": "2027-08-30",
+      "notes": "Simpan di atas palet minimal 15 cm dari lantai, jauh dari air."
+    },
+    {
+      "code": "PPK-NPK-02",
+      "name": "Pupuk NPK Phonska 15-15-15",
+      "category": "Pupuk",
+      "unit": "karung",
+      "quantity": 12.0,
+      "min_stock": 15.0,
+      "location": "Gudang A - Rak 2",
+      "expiry_date": "2027-05-15",
+      "notes": "Stok mendekati batas minimum, segera ajukan pengadaan ulang."
+    },
+    {
+      "code": "PPK-ORG-03",
+      "name": "Pupuk Organik Kompos Granul 40kg",
+      "category": "Pupuk",
+      "unit": "karung",
+      "quantity": 60.0,
+      "min_stock": 20.0,
+      "location": "Gudang A - Zona Kering",
+      "expiry_date": "2027-12-01",
+      "notes": "Cocok untuk olah tanah dasar sebelum tanam."
+    },
+    {
+      "code": "BNH-PADI-01",
+      "name": "Benih Padi Inpari 32 (5kg)",
+      "category": "Benih",
+      "unit": "kantong",
+      "quantity": 28.0,
+      "min_stock": 10.0,
+      "location": "Ruang Benih Sejuk - Rak B1",
+      "expiry_date": "2027-03-20",
+      "notes": "Wajib menerapkan prinsip FEFO (First Expired First Out). Suhu ruang ideal 18-22 C."
+    },
+    {
+      "code": "BNH-JGG-02",
+      "name": "Benih Jagung Hibrida Bisi 18 (1kg)",
+      "category": "Benih",
+      "unit": "pack",
+      "quantity": 8.0,
+      "min_stock": 10.0,
+      "location": "Ruang Benih Sejuk - Rak B2",
+      "expiry_date": "2027-01-15",
+      "notes": "Stok menipis dan mendekati masa tanam. Periksa daya kecambah sebelum distribusi."
+    },
+    {
+      "code": "PST-HERB-01",
+      "name": "Herbisida Glifosat 1 Liter",
+      "category": "Pestisida",
+      "unit": "botol",
+      "quantity": 24.0,
+      "min_stock": 8.0,
+      "location": "Lemari B3 Terkunci - Rak Atas",
+      "expiry_date": "2027-09-10",
+      "notes": "Simpan terpisah dari benih dan pupuk. Gunakan APD saat penyiapan."
+    },
+    {
+      "code": "PST-FUNG-02",
+      "name": "Fungisida Mankozeb 80WP (500g)",
+      "category": "Pestisida",
+      "unit": "bungkus",
+      "quantity": 6.0,
+      "min_stock": 10.0,
+      "location": "Lemari B3 Terkunci - Rak Tengah",
+      "expiry_date": "2027-02-28",
+      "notes": "Tutup rapat kemasan sisa agar serbuk tidak menyerap uap air."
+    },
+    {
+      "code": "ALS-SPR-01",
+      "name": "Knapsack Sprayer Elektrik 16L",
+      "category": "Alsintan",
+      "unit": "unit",
+      "quantity": 7.0,
+      "min_stock": 3.0,
+      "location": "Gudang Alat - Rak C1",
+      "expiry_date": "-",
+      "notes": "Bilas tangki air bersih setelah pemakaian dan isi ulang baterai setiap 1 bulan."
+    },
+    {
+      "code": "ALS-TRK-02",
+      "name": "Hand Tractor Rotary Quick G1000",
+      "category": "Alsintan",
+      "unit": "unit",
+      "quantity": 2.0,
+      "min_stock": 1.0,
+      "location": "Garasi Alsintan - Jalur 1",
+      "expiry_date": "-",
+      "notes": "Ganti oli mesin setiap 50 jam kerja. Cek ketegangan V-belt sebelum turun sawah."
+    },
+    {
+      "code": "ALS-PMP-03",
+      "name": "Pompa Air Irigasi 3 Inch",
+      "category": "Alsintan",
+      "unit": "unit",
+      "quantity": 3.0,
+      "min_stock": 1.0,
+      "location": "Garasi Alsintan - Jalur 2",
+      "expiry_date": "-",
+      "notes": "Kuras air dari rumah pompa jika disimpan lebih dari 7 hari untuk mencegah karat."
+    }
+  ],
+  "faqs": [
+    {
+      "id": "sop-fifo-fefo",
+      "category": "SOP Gudang",
+      "question": "Bagaimana aturan pengeluaran barang FIFO dan FEFO di gudang pertanian?",
+      "keywords": [
+        "fifo",
+        "fefo",
+        "urutan keluar",
+        "kedaluwarsa",
+        "expired",
+        "benih",
+        "pestisida",
+        "pupuk"
+      ],
+      "answer": "Gunakan FEFO (First Expired First Out) untuk benih dan pestisida: barang dengan tanggal kedaluwarsa paling dekat wajib dikeluarkan terlebih dahulu. Untuk pupuk tanpa tanggal kedaluwarsa singkat, gunakan FIFO (First In First Out) berdasarkan tanggal terima agar tidak ada stok lama tertimbun di bagian belakang."
+    },
+    {
+      "id": "simpan-pupuk",
+      "category": "Pupuk",
+      "question": "Bagaimana cara menyimpan pupuk Urea dan NPK agar tidak menggumpal atau mencair?",
+      "keywords": [
+        "simpan pupuk",
+        "urea menggumpal",
+        "npk lembab",
+        "palet",
+        "gudang pupuk",
+        "higroskopis"
+      ],
+      "answer": "Pupuk Urea dan NPK bersifat higroskopis (mudah menyerap air). Wajib: (1) letakkan di atas palet kayu minimal 15 cm dari lantai dan 50 cm dari dinding, (2) maksimal tumpukan 10-12 karung agar karung bawah tidak pecah, (3) pastikan ventilasi gudang kering dan atap bebas bocor, (4) ikat rapat karung yang sudah terbuka dengan plastik pelapis."
+    },
+    {
+      "id": "simpan-benih",
+      "category": "Benih",
+      "question": "Bagaimana syarat penyimpanan benih padi dan jagung agar daya tumbuh tetap tinggi?",
+      "keywords": [
+        "simpan benih",
+        "daya kecambah",
+        "suhu benih",
+        "bibit rusak",
+        "kutu gudang"
+      ],
+      "answer": "Simpan benih di ruang terpisah yang sejuk (suhu 18-22 C) dan kelembapan relatif di bawah 60%. Jauhkan dari pestisida dan bahan bakar karena uap kimia merusak embrio benih. Lakukan uji daya kecambah sederhana di atas tisu basah sebelum benih berumur simpan lebih dari 6 bulan dibagikan ke petani."
+    },
+    {
+      "id": "simpan-pestisida",
+      "category": "Pestisida",
+      "question": "Apa standar keamanan penyimpanan pestisida, herbisida, dan fungisida di gudang?",
+      "keywords": [
+        "simpan pestisida",
+        "lemari b3",
+        "bocor",
+        "racun",
+        "herbisida",
+        "fungisida",
+        "apd"
+      ],
+      "answer": "Pestisida wajib disimpan dalam lemari atau ruangan B3 terkunci dengan label jelas, terpisah dari benih, pupuk, dan pakan ternak. Letakkan kemasan cair di rak bawah dengan baki penampung tumpahan (spill tray), dan kemasan serbuk di rak atas. Sediakan pasir kering, sarung tangan nitril, dan masker di dekat pintu gudang."
+    },
+    {
+      "id": "rawat-sprayer",
+      "category": "Alsintan",
+      "question": "Bagaimana prosedur perawatan knapsack sprayer elektrik setelah dipakai?",
+      "keywords": [
+        "rawat sprayer",
+        "semprotan mampet",
+        "nozzle",
+        "baterai sprayer",
+        "aki",
+        "cuci tangki"
+      ],
+      "answer": "Setelah selesai menyemprot: (1) kosongkan sisa larutan di lahan non-pangan, jangan dibuang ke selokan, (2) isi 2-3 liter air bersih lalu semprotkan 30 detik untuk membilas pompa dan nozzle, (3) bersihkan saringan filter dengan sikat halus, (4) cas baterai hingga penuh jika tidak dipakai lebih dari 2 minggu."
+    },
+    {
+      "id": "rawat-traktor",
+      "category": "Alsintan",
+      "question": "Kapan jadwal servis dan ganti oli hand tractor?",
+      "keywords": [
+        "servis traktor",
+        "ganti oli",
+        "hand tractor",
+        "quick",
+        "v-belt",
+        "perawatan traktor"
+      ],
+      "answer": "Jadwal pemeliharaan hand tractor: (1) harian sebelum turun sawah: cek level oli mesin, solar, air radiator, dan baut roda, (2) setiap 50 jam kerja: ganti oli mesin SAE 40/15W-40 dan bersihkan filter udara, (3) setiap 150 jam kerja: cek oli transmisi/gardan dan ketegangan V-belt, (4) setelah musim tanam: cuci lumpur dan lumasi bagian logam agar tidak berkarat."
+    },
+    {
+      "id": "barang-masuk",
+      "category": "SOP Gudang",
+      "question": "Bagaimana alur pencatatan barang masuk dan barang keluar di inventaris?",
+      "keywords": [
+        "pencatatan",
+        "barang masuk",
+        "barang keluar",
+        "opname",
+        "kartu stok",
+        "serah terima"
+      ],
+      "answer": "Setiap barang masuk wajib dicek fisik jumlah, keutuhan segel, dan tanggal kedaluwarsa sebelum dicatat dengan /tambah_stok. Setiap pengeluaran barang untuk kelompok tani atau lahan wajib mencatat nama pengambil dan keperluan menggunakan /keluar_stok. Lakukan stok opname fisik minimal sebulan sekali."
+    },
+    {
+      "id": "stok-menipis-prosedur",
+      "category": "SOP Gudang",
+      "question": "Apa yang harus dilakukan jika stok barang di bawah batas minimum?",
+      "keywords": [
+        "stok menipis",
+        "batas minimum",
+        "reorder",
+        "restock",
+        "pengadaan",
+        "habis"
+      ],
+      "answer": "Ketik /menipis atau tanya 'barang apa yang hampir habis?' untuk melihat item dengan jumlah <= batas minimum. Jika muncul peringatan, buat surat permintaan pengadaan minimal 14 hari sebelum musim tanam atau sebelum persediaan benar-benar kosong."
+    },
+    {
+      "id": "konversi-pupuk-dosis",
+      "category": "Pupuk",
+      "question": "Berapa berat 1 karung pupuk dan bagaimana konversi ke hektar secara umum?",
+      "keywords": [
+        "berat karung",
+        "konversi",
+        "kg",
+        "hektar",
+        "takaran pupuk",
+        "berapa kilo"
+      ],
+      "answer": "Di gudang ini kemasan standar Pupuk Urea dan NPK Phonska adalah 50 kg per karung, sedangkan kompos granul 40 kg per karung. Sebagai acuan umum padi sawah: dosis rata-rata Urea 200-250 kg/ha (4-5 karung) dan NPK 250-300 kg/ha (5-6 karung), disesuaikan hasil uji tanah atau rekomendasi penyuluh setempat."
+    },
+    {
+      "id": "barang-rusak-kedaluwarsa",
+      "category": "SOP Gudang",
+      "question": "Bagaimana penanganan benih atau pestisida yang sudah kedaluwarsa atau kemasan bocor?",
+      "keywords": [
+        "penanganan rusak",
+        "kemasan bocor",
+        "limbah b3",
+        "benih kadaluarsa",
+        "karantina"
+      ],
+      "answer": "Barang kedaluwarsa atau kemasan bocor harus segera dipindahkan ke zona karantina berlabel 'JANGAN DIPAKAI', dicatat pengurangannya dari stok aktif, dan tidak boleh dicampur dengan stok layak pakai. Limbah kemasan pestisida dikumpulkan di wadah tertutup untuk diserahkan ke pengelola limbah B3 resmi."
+    },
+    {
+      "id": "stok-safety-stock",
+      "category": "SOP Gudang",
+      "question": "Apa itu safety stock dan kapan harus digunakan?",
+      "keywords": [
+        "safety stock",
+        "stok pengaman",
+        "cadangan stok",
+        "stok minimum",
+        "persediaan aman"
+      ],
+      "answer": "Safety stock adalah persediaan cadangan untuk mengantisipasi keterlambatan pasokan atau kenaikan kebutuhan. Tetapkan jumlahnya berdasarkan pola pemakaian, waktu tunggu pemasok, dan risiko musim tanam. Jangan menyamakan safety stock dengan stok maksimum. Jika stok mendekati batas pemesanan ulang, siapkan pengadaan sebelum stok habis."
+    },
+    {
+      "id": "stok-reorder",
+      "category": "SOP Gudang",
+      "question": "Bagaimana menentukan kapan harus memesan ulang barang?",
+      "keywords": [
+        "reorder point",
+        "titik pemesanan ulang",
+        "pesan ulang",
+        "restock",
+        "pengadaan"
+      ],
+      "answer": "Tentukan titik pemesanan ulang dengan mempertimbangkan rata-rata pemakaian selama waktu tunggu pemasok dan safety stock. Rumus sederhana: titik pemesanan ulang = kebutuhan rata-rata selama lead time + safety stock. Sesuaikan angka dengan catatan pemakaian dan lama pengiriman pemasok."
+    },
+    {
+      "id": "stok-opname",
+      "category": "SOP Gudang",
+      "question": "Bagaimana melakukan stok opname gudang?",
+      "keywords": [
+        "stok opname",
+        "hitung fisik",
+        "cek stok",
+        "selisih stok",
+        "audit persediaan"
+      ],
+      "answer": "Siapkan daftar item dan satuan, hitung fisik setiap barang, cocokkan dengan catatan sistem, lalu catat selisih. Periksa transaksi masuk dan keluar, barang rusak, barang karantina, serta kemungkinan salah satuan atau salah input. Minta petugas berwenang memverifikasi dan menyetujui koreksi. Lakukan secara berkala, minimal sebulan sekali sesuai SOP pada knowledge base."
+    },
+    {
+      "id": "laporan-persediaan",
+      "category": "SOP Gudang",
+      "question": "Informasi apa saja yang perlu ada dalam laporan persediaan?",
+      "keywords": [
+        "laporan stok",
+        "rekap persediaan",
+        "laporan gudang",
+        "report inventory"
+      ],
+      "answer": "Laporan persediaan sebaiknya memuat kode dan nama barang, kategori, satuan, stok awal, barang masuk, barang keluar, stok akhir, batas minimum, lokasi penyimpanan, tanggal kedaluwarsa bila ada, serta status barang. Sertakan tanggal laporan dan petugas yang melakukan pemeriksaan."
+    },
+    {
+      "id": "barang-masuk-pemeriksaan",
+      "category": "SOP Gudang",
+      "question": "Apa yang harus diperiksa saat menerima barang dari pemasok?",
+      "keywords": [
+        "penerimaan barang",
+        "barang datang",
+        "supplier",
+        "pemasok",
+        "cek barang masuk"
+      ],
+      "answer": "Cocokkan barang dengan dokumen pembelian atau pengiriman. Periksa nama, kode, jumlah, satuan, kondisi kemasan, segel, nomor batch bila tersedia, dan tanggal kedaluwarsa. Pisahkan barang yang rusak, bocor, tidak sesuai, atau kedaluwarsa untuk pemeriksaan lebih lanjut. Catat penerimaan setelah pemeriksaan selesai."
+    },
+    {
+      "id": "selisih-stok",
+      "category": "SOP Gudang",
+      "question": "Apa yang dilakukan jika stok fisik berbeda dengan stok sistem?",
+      "keywords": [
+        "selisih stok",
+        "stok tidak cocok",
+        "jumlah berbeda",
+        "koreksi inventaris"
+      ],
+      "answer": "Hitung ulang barang dan pastikan satuannya benar. Telusuri bukti barang masuk, barang keluar, retur, barang rusak, dan pemindahan lokasi. Catat hasil investigasi, alasan koreksi, tanggal, serta petugas yang menyetujui. Jangan mengubah saldo tanpa jejak audit."
+    },
+    {
+      "id": "penyimpanan-gudang-umum",
+      "category": "SOP Gudang",
+      "question": "Bagaimana menjaga kondisi gudang pertanian secara umum?",
+      "keywords": [
+        "kondisi gudang",
+        "kebersihan gudang",
+        "ventilasi",
+        "kelembapan",
+        "hama gudang"
+      ],
+      "answer": "Jaga gudang tetap bersih, kering, memiliki ventilasi memadai, dan bebas kebocoran. Simpan barang di rak atau palet, beri jarak untuk pemeriksaan, pasang label lokasi, dan pisahkan bahan yang tidak kompatibel. Periksa tanda hama, kelembapan, kerusakan kemasan, dan kebersihan secara rutin."
+    },
+    {
+      "id": "pupuk-label",
+      "category": "Pupuk",
+      "question": "Bagaimana membaca label kandungan pupuk NPK?",
+      "keywords": [
+        "label pupuk",
+        "kandungan npk",
+        "nitrogen",
+        "fosfor",
+        "kalium",
+        "15-15-15"
+      ],
+      "answer": "Angka pada label NPK umumnya menunjukkan persentase berat unsur hara yang dinyatakan sebagai N, P2O5, dan K2O. Contoh NPK 15-15-15 menunjukkan masing-masing 15% N, 15% P2O5, dan 15% K2O. Selalu periksa label resmi produk karena formulasi dapat berbeda."
+    },
+    {
+      "id": "pupuk-penggunaan-aman",
+      "category": "Pupuk",
+      "question": "Apa yang perlu diperhatikan sebelum menggunakan pupuk?",
+      "keywords": [
+        "penggunaan pupuk",
+        "dosis pupuk",
+        "pemupukan",
+        "aplikasi pupuk"
+      ],
+      "answer": "Periksa jenis tanaman, kondisi lahan, umur tanaman, label produk, dan rekomendasi penyuluh atau hasil uji tanah. Gunakan dosis sesuai rekomendasi setempat; jangan menganggap dosis umum berlaku untuk semua lahan. Hindari kontak langsung yang tidak perlu dan simpan pupuk dalam kemasan berlabel."
+    },
+    {
+      "id": "benih-uji-kecambah",
+      "category": "Benih",
+      "question": "Bagaimana melakukan uji daya kecambah sederhana?",
+      "keywords": [
+        "uji kecambah",
+        "daya kecambah",
+        "benih tumbuh",
+        "tes benih"
+      ],
+      "answer": "Ambil sampel benih secara representatif, letakkan pada media bersih yang lembap seperti tisu, lalu simpan pada kondisi yang sesuai untuk jenis benih. Jaga media tetap lembap tetapi tidak tergenang. Hitung benih yang berkecambah normal sesuai waktu pengamatan yang sesuai untuk komoditas tersebut. Persentase daya kecambah = jumlah kecambah normal dibagi jumlah benih yang diuji, dikali 100%. Untuk keputusan resmi, ikuti standar pengujian benih yang berlaku."
+    },
+    {
+      "id": "benih-kemasan",
+      "category": "Benih",
+      "question": "Apa yang harus diperiksa pada kemasan benih?",
+      "keywords": [
+        "label benih",
+        "kemasan benih",
+        "sertifikasi benih",
+        "varietas",
+        "nomor lot"
+      ],
+      "answer": "Periksa nama varietas, komoditas, kelas atau status sertifikasi bila tercantum, nomor lot atau batch, berat bersih, produsen, tanggal pengujian atau kedaluwarsa bila tersedia, serta kondisi segel. Jangan distribusikan benih dengan label tidak terbaca, kemasan rusak, atau indikasi tercampur sebelum diverifikasi."
+    },
+    {
+      "id": "pestisida-label",
+      "category": "Pestisida",
+      "question": "Apa yang harus dibaca sebelum menggunakan pestisida?",
+      "keywords": [
+        "label pestisida",
+        "petunjuk penggunaan",
+        "dosis pestisida",
+        "masa pra panen",
+        "interval masuk"
+      ],
+      "answer": "Baca label dan petunjuk resmi produk sebelum penggunaan. Perhatikan organisme sasaran, tanaman yang diizinkan, dosis, cara aplikasi, alat pelindung diri, interval masuk kembali ke area aplikasi, masa pra-panen, pertolongan pertama, dan cara penyimpanan serta pembuangan. Jangan melebihi dosis atau mencampur produk tanpa petunjuk yang secara jelas mengizinkannya."
+    },
+    {
+      "id": "pestisida-tumpahan",
+      "category": "Pestisida",
+      "question": "Apa tindakan awal jika pestisida tumpah atau kemasannya bocor?",
+      "keywords": [
+        "tumpahan pestisida",
+        "pestisida bocor",
+        "kebocoran",
+        "kontaminasi",
+        "spill"
+      ],
+      "answer": "Jauhkan orang yang tidak berkepentingan dan cegah tumpahan menyebar ke saluran air. Gunakan APD yang ditentukan pada label atau lembar data keselamatan. Jangan menyentuh atau membersihkan bahan tanpa perlindungan dan prosedur yang sesuai. Isolasi area, ikuti petunjuk penanganan tumpahan produk, dan hubungi petugas terlatih bila tumpahan besar atau berisiko. Catat kejadian dan perlakukan limbah sebagai limbah yang memerlukan penanganan sesuai ketentuan."
+    },
+    {
+      "id": "apd-gudang",
+      "category": "SOP Gudang",
+      "question": "APD apa yang diperlukan saat menangani barang gudang pertanian?",
+      "keywords": [
+        "apd",
+        "alat pelindung diri",
+        "sarung tangan",
+        "masker",
+        "kacamata keselamatan"
+      ],
+      "answer": "APD bergantung pada jenis barang dan aktivitas. Untuk pekerjaan gudang umum gunakan alas kaki tertutup dan sarung tangan kerja yang sesuai. Untuk pestisida, gunakan APD yang secara spesifik diwajibkan pada label atau lembar data keselamatan produk. Jangan menganggap satu jenis masker atau sarung tangan cocok untuk semua bahan."
+    },
+    {
+      "id": "alsintan-sprayer-troubleshoot",
+      "category": "Alsintan",
+      "question": "Apa yang diperiksa jika sprayer elektrik tidak mengeluarkan semprotan?",
+      "keywords": [
+        "sprayer tidak menyemprot",
+        "nozzle mampet",
+        "pompa sprayer",
+        "baterai sprayer",
+        "troubleshooting"
+      ],
+      "answer": "Matikan alat terlebih dahulu. Periksa daya baterai, sambungan selang, saringan, kebocoran, dan nozzle sesuai manual pabrikan. Bersihkan filter dan nozzle dengan cara yang dianjurkan; jangan meniup nozzle dengan mulut atau menggunakan benda yang dapat merusaknya. Jika pompa atau kelistrikan bermasalah, hentikan penggunaan dan lakukan servis oleh teknisi."
+    },
+    {
+      "id": "alsintan-log-perawatan",
+      "category": "Alsintan",
+      "question": "Bagaimana mencatat perawatan alsintan?",
+      "keywords": [
+        "log perawatan",
+        "riwayat servis",
+        "jadwal maintenance",
+        "jam kerja alat"
+      ],
+      "answer": "Catat identitas alat, tanggal, jam kerja atau meter operasi, kondisi sebelum perawatan, pekerjaan yang dilakukan, suku cadang atau pelumas yang digunakan, nama teknisi, dan jadwal pemeriksaan berikutnya. Gunakan catatan tersebut untuk memantau pola kerusakan dan mencegah keterlambatan servis."
+    },
+    {
+      "id": "retur-barang",
+      "category": "SOP Gudang",
+      "question": "Bagaimana menangani barang retur dari pengguna?",
+      "keywords": [
+        "retur",
+        "pengembalian barang",
+        "barang kembali",
+        "pengembalian stok"
+      ],
+      "answer": "Periksa identitas, jumlah, kondisi kemasan, segel, dan alasan pengembalian. Jangan langsung mengembalikan barang ke stok layak pakai. Pisahkan untuk pemeriksaan, lalu tentukan apakah barang dapat diterima kembali, perlu dikarantina, atau harus dicatat sebagai rusak. Dokumentasikan keputusan dan perubahan stok."
+    },
+    {
+      "id": "barang-pindah-lokasi",
+      "category": "SOP Gudang",
+      "question": "Bagaimana mencatat pemindahan barang antar rak atau gudang?",
+      "keywords": [
+        "pindah lokasi",
+        "mutasi lokasi",
+        "relokasi barang",
+        "transfer gudang"
+      ],
+      "answer": "Catat kode dan nama barang, jumlah, satuan, lokasi asal, lokasi tujuan, tanggal pemindahan, serta petugas yang melakukan dan memverifikasi. Pastikan jumlah pada lokasi asal berkurang dan lokasi tujuan bertambah dengan total persediaan tetap sama."
+    },
+    {
+      "id": "data-tidak-diketahui",
+      "category": "SOP Gudang",
+      "question": "Apa yang harus dilakukan bot jika informasi tidak tersedia di knowledge base?",
+      "keywords": [
+        "tidak tahu",
+        "data tidak ada",
+        "informasi tidak tersedia",
+        "jawaban tidak ditemukan"
+      ],
+      "answer": "Bot harus menyatakan bahwa informasi belum tersedia atau belum dapat diverifikasi. Jangan mengarang jumlah stok, tanggal kedaluwarsa, dosis, status keamanan, atau transaksi. Untuk data inventaris, arahkan pengguna memeriksa catatan sistem atau menghubungi petugas gudang."
+    }
+  ],
+  "knowledge_version": "2.0",
+  "knowledge_update_notes": [
+    "Mempertahankan kategori, sinonim, inventaris awal, dan FAQ versi sebelumnya.",
+    "Menambahkan sinonim untuk laporan, stok, administrasi, keselamatan, dan transaksi.",
+    "Menambahkan FAQ tentang safety stock, reorder point, stok opname, laporan, penerimaan, selisih stok, penyimpanan, pupuk, benih, pestisida, APD, alsintan, retur, dan mutasi lokasi.",
+    "Jawaban yang memerlukan data aktual harus diverifikasi dari database inventaris; bot tidak boleh mengarang data."
+  ]
+}
