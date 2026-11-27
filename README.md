@@ -1,21 +1,30 @@
-# Koleksi Telegram Bot Independen (Python)
+# Koleksi Telegram Bot Independen (Python & Next.js)
 
-Repository ini berisi 11 aplikasi Telegram Bot terpisah yang berjalan independen menggunakan metode **Long Polling**, masing-masing dengan folder, konfigurasi `.env`, token BotFather, virtual environment, dokumentasi, pengujian unit, dan database tersendiri.
+Repository ini berisi koleksi aplikasi Telegram Bot independen: 5 bot khusus Python (`Long Polling`) serta **6 tema sistem yang masing-masing tersedia dalam 2 model**:
+1. **Model Python (`python-telegram-bot` Long Polling)** di folder `bot_*`.
+2. **Model Next.js (`App Router` + `grammy` Webhook API Route + `node:sqlite`)** di folder `nextjs_*`.
 
 ```text
 botpy/
 ├── README.md                  (Ringkasan proyek, fitur, dan tech stack)
-├── bot_beginner/              (Level 1: Bot stateless dasar)
-├── bot_intermediate/          (Level 2: SQLite, validasi admin, log, broadcast)
-├── bot_advanced/              (Level 3: Modular, RBAC, queue, scheduler, backup)
-├── bot_agri_inventory/        (Auto-reply Q&A inventaris pertanian & local KB)
-├── bot_laundry/               (Order laundry, QRIS static, dan teruskan ke WA Admin)
-├── bot_laundry_schedule/      (Penjadwalan & pendaftaran laundry kiloan)
-├── bot_harvest_mgmt/          (Sistem informasi manajemen hasil panen)
-├── bot_lost_found/            (Pelaporan & pendataan barang hilang/temuan)
-├── bot_umkm_sales/            (Rekapitulasi penjualan & laba UMKM)
-├── bot_elec_inventory/        (Manajemen inventory & serial number elektronik)
-└── bot_waste_mgmt/            (Sistem pengelolaan sampah & tabungan bank sampah)
+├── bot_beginner/              (Level 1: Bot stateless dasar - Python)
+├── bot_intermediate/          (Level 2: SQLite, validasi admin, log, broadcast - Python)
+├── bot_advanced/              (Level 3: Modular, RBAC, queue, scheduler, backup - Python)
+├── bot_agri_inventory/        (Auto-reply Q&A inventaris pertanian & local KB - Python)
+├── bot_laundry/               (Order laundry, QRIS static, teruskan WA Admin - Python)
+│
+├── bot_laundry_schedule/      (Tema 1: Penjadwalan Laundry Kiloan - Model Python)
+├── nextjs_laundry_schedule/   (Tema 1: Penjadwalan Laundry Kiloan - Model Next.js)
+├── bot_harvest_mgmt/          (Tema 2: Manajemen Hasil Panen - Model Python)
+├── nextjs_harvest_mgmt/       (Tema 2: Manajemen Hasil Panen - Model Next.js)
+├── bot_lost_found/            (Tema 3: Pelaporan Barang Hilang - Model Python)
+├── nextjs_lost_found/         (Tema 3: Pelaporan Barang Hilang - Model Next.js)
+├── bot_umkm_sales/            (Tema 4: Rekap Penjualan UMKM - Model Python)
+├── nextjs_umkm_sales/         (Tema 4: Rekap Penjualan UMKM - Model Next.js)
+├── bot_elec_inventory/        (Tema 5: Inventory Elektronik - Model Python)
+├── nextjs_elec_inventory/     (Tema 5: Inventory Elektronik - Model Next.js)
+├── bot_waste_mgmt/            (Tema 6: Pengelolaan Sampah - Model Python)
+└── nextjs_waste_mgmt/         (Tema 6: Pengelolaan Sampah - Model Next.js)
 ```
 
 ---
@@ -82,18 +91,18 @@ Copy-Item .env.example .env
 python bot.py
 ```
 
-### Tautan Dokumentasi & PDF per Bot
+### Tautan Dokumentasi, Model Next.js, & PDF per Bot
 
-| Bot | Panduan Markdown | PDF Summary & Penjelasan Kode |
-| :--- | :--- | :--- |
-| **Bot 1 (Beginner)** | [bot_beginner/README.md](bot_beginner/README.md) | [panduan-bot-beginner.pdf](bot_beginner/docs/panduan-bot-beginner.pdf) |
-| **Bot 2 (Intermediate)** | [bot_intermediate/README.md](bot_intermediate/README.md) | [panduan-bot-intermediate.pdf](bot_intermediate/docs/panduan-bot-intermediate.pdf) |
-| **Bot 3 (Advanced)** | [bot_advanced/README.md](bot_advanced/README.md) | [panduan-bot-advanced.pdf](bot_advanced/docs/panduan-bot-advanced.pdf) |
-| **Bot 4 (Agri Inventory Q&A)** | [bot_agri_inventory/README.md](bot_agri_inventory/README.md) | - |
-| **Bot 5 (Laundry QRIS + WA)** | [bot_laundry/README.md](bot_laundry/README.md) | - |
-| **Bot 6 (Penjadwalan Laundry Kiloan)** | [bot_laundry_schedule/README.md](bot_laundry_schedule/README.md) | - |
-| **Bot 7 (Manajemen Hasil Panen)** | [bot_harvest_mgmt/README.md](bot_harvest_mgmt/README.md) | - |
-| **Bot 8 (Pelaporan Barang Hilang)** | [bot_lost_found/README.md](bot_lost_found/README.md) | - |
-| **Bot 9 (Rekap Penjualan UMKM)** | [bot_umkm_sales/README.md](bot_umkm_sales/README.md) | - |
-| **Bot 10 (Inventory Elektronik)** | [bot_elec_inventory/README.md](bot_elec_inventory/README.md) | - |
-| **Bot 11 (Pengelolaan Sampah)** | [bot_waste_mgmt/README.md](bot_waste_mgmt/README.md) | - |
+| Tema / Bot | Model Python (Long Polling) | Model Next.js (Webhook) | PDF / Catatan |
+| :--- | :--- | :--- | :--- |
+| **Bot 1 (Beginner)** | [bot_beginner/README.md](bot_beginner/README.md) | - | [panduan-bot-beginner.pdf](bot_beginner/docs/panduan-bot-beginner.pdf) |
+| **Bot 2 (Intermediate)** | [bot_intermediate/README.md](bot_intermediate/README.md) | - | [panduan-bot-intermediate.pdf](bot_intermediate/docs/panduan-bot-intermediate.pdf) |
+| **Bot 3 (Advanced)** | [bot_advanced/README.md](bot_advanced/README.md) | - | [panduan-bot-advanced.pdf](bot_advanced/docs/panduan-bot-advanced.pdf) |
+| **Bot 4 (Agri Inventory Q&A)** | [bot_agri_inventory/README.md](bot_agri_inventory/README.md) | - | Local KB TF-IDF |
+| **Bot 5 (Laundry QRIS + WA)** | [bot_laundry/README.md](bot_laundry/README.md) | - | QRIS Static + `wa.me` |
+| **Tema 1 (Penjadwalan Laundry Kiloan)** | [bot_laundry_schedule/README.md](bot_laundry_schedule/README.md) | [nextjs_laundry_schedule/README.md](nextjs_laundry_schedule/README.md) | Slot kapasitas kg |
+| **Tema 2 (Manajemen Hasil Panen)** | [bot_harvest_mgmt/README.md](bot_harvest_mgmt/README.md) | [nextjs_harvest_mgmt/README.md](nextjs_harvest_mgmt/README.md) | Grade & distribusi |
+| **Tema 3 (Pelaporan Barang Hilang)** | [bot_lost_found/README.md](bot_lost_found/README.md) | [nextjs_lost_found/README.md](nextjs_lost_found/README.md) | Auto-matching + foto |
+| **Tema 4 (Rekap Penjualan UMKM)** | [bot_umkm_sales/README.md](bot_umkm_sales/README.md) | [nextjs_umkm_sales/README.md](nextjs_umkm_sales/README.md) | Omzet, laba, void |
+| **Tema 5 (Inventory Elektronik)** | [bot_elec_inventory/README.md](bot_elec_inventory/README.md) | [nextjs_elec_inventory/README.md](nextjs_elec_inventory/README.md) | Serial & garansi |
+| **Tema 6 (Pengelolaan Sampah)** | [bot_waste_mgmt/README.md](bot_waste_mgmt/README.md) | [nextjs_waste_mgmt/README.md](nextjs_waste_mgmt/README.md) | Saldo & poin warga |
