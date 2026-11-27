@@ -1,6 +1,6 @@
-# Koleksi 3 Telegram Bot Independen (Python)
+# Koleksi Telegram Bot Independen (Python)
 
-Repository ini berisi 4 aplikasi Telegram Bot terpisah: **Pemula (Beginner)**, **Menengah (Intermediate)**, **Profesional (Advanced)**, serta **Bot Inventaris Pertanian (Local Knowledge Auto-Reply)**. Semua bot berjalan independen menggunakan metode **Long Polling**, masing-masing dengan folder, konfigurasi `.env`, token BotFather, virtual environment, dokumentasi, pengujian unit, dan database tersendiri.
+Repository ini berisi 11 aplikasi Telegram Bot terpisah yang berjalan independen menggunakan metode **Long Polling**, masing-masing dengan folder, konfigurasi `.env`, token BotFather, virtual environment, dokumentasi, pengujian unit, dan database tersendiri.
 
 ```text
 botpy/
@@ -8,7 +8,14 @@ botpy/
 ├── bot_beginner/              (Level 1: Bot stateless dasar)
 ├── bot_intermediate/          (Level 2: SQLite, validasi admin, log, broadcast)
 ├── bot_advanced/              (Level 3: Modular, RBAC, queue, scheduler, backup)
-└── bot_agri_inventory/        (Level 4/Khusus: Auto-reply Q&A inventaris pertanian & local KB)
+├── bot_agri_inventory/        (Auto-reply Q&A inventaris pertanian & local KB)
+├── bot_laundry/               (Order laundry, QRIS static, dan teruskan ke WA Admin)
+├── bot_laundry_schedule/      (Penjadwalan & pendaftaran laundry kiloan)
+├── bot_harvest_mgmt/          (Sistem informasi manajemen hasil panen)
+├── bot_lost_found/            (Pelaporan & pendataan barang hilang/temuan)
+├── bot_umkm_sales/            (Rekapitulasi penjualan & laba UMKM)
+├── bot_elec_inventory/        (Manajemen inventory & serial number elektronik)
+└── bot_waste_mgmt/            (Sistem pengelolaan sampah & tabungan bank sampah)
 ```
 
 ---
@@ -66,7 +73,7 @@ botpy/
 Masuk ke folder bot yang dipilih (masing-masing mandiri):
 
 ```powershell
-cd bot_beginner   # atau bot_intermediate / bot_advanced / bot_agri_inventory
+cd bot_beginner   # atau bot_intermediate / bot_advanced / bot_agri_inventory / bot_laundry
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -83,3 +90,10 @@ python bot.py
 | **Bot 2 (Intermediate)** | [bot_intermediate/README.md](bot_intermediate/README.md) | [panduan-bot-intermediate.pdf](bot_intermediate/docs/panduan-bot-intermediate.pdf) |
 | **Bot 3 (Advanced)** | [bot_advanced/README.md](bot_advanced/README.md) | [panduan-bot-advanced.pdf](bot_advanced/docs/panduan-bot-advanced.pdf) |
 | **Bot 4 (Agri Inventory Q&A)** | [bot_agri_inventory/README.md](bot_agri_inventory/README.md) | - |
+| **Bot 5 (Laundry QRIS + WA)** | [bot_laundry/README.md](bot_laundry/README.md) | - |
+| **Bot 6 (Penjadwalan Laundry Kiloan)** | [bot_laundry_schedule/README.md](bot_laundry_schedule/README.md) | - |
+| **Bot 7 (Manajemen Hasil Panen)** | [bot_harvest_mgmt/README.md](bot_harvest_mgmt/README.md) | - |
+| **Bot 8 (Pelaporan Barang Hilang)** | [bot_lost_found/README.md](bot_lost_found/README.md) | - |
+| **Bot 9 (Rekap Penjualan UMKM)** | [bot_umkm_sales/README.md](bot_umkm_sales/README.md) | - |
+| **Bot 10 (Inventory Elektronik)** | [bot_elec_inventory/README.md](bot_elec_inventory/README.md) | - |
+| **Bot 11 (Pengelolaan Sampah)** | [bot_waste_mgmt/README.md](bot_waste_mgmt/README.md) | - |

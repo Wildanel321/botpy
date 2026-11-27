@@ -15,6 +15,7 @@ bot_agri_inventory/
 ├── database.py
 ├── handlers.py
 ├── knowledge_engine.py
+├── ui.py
 ├── knowledge/
 │   └── agri_kb.json
 ├── data/                (dibuat otomatis: agri_inventory.db)
@@ -34,19 +35,15 @@ bot_agri_inventory/
    - Default `AI_MODE=none` (100% offline/lokal, nol biaya API).
    - Jika ingin jawaban dirangkai ulang lebih luwes, Anda bisa mengaktifkan `AI_MODE=ollama` (misalnya model kecil `qwen2.5:1.5b` di `http://localhost:11434`) atau `AI_MODE=openai_compat`; AI hanya menerima konteks hasil pencarian lokal agar tidak mengarang fakta stok.
 
-## 3. Fitur & Daftar Perintah
+## 3. Fitur & Antarmuka Interaktif
 
-- **Auto-reply chat pribadi**: Cukup kirim pertanyaan teks biasa tanpa `/`.
-- **Auto-reply grup**: Membalas jika bot di-mention (`@usernamebot`), di-reply, diawali `?`, atau jika `GROUP_REPLY_ALL=true`.
-- `/start` & `/topik`: Menampilkan tombol cepat (`InlineKeyboardMarkup`) untuk cek stok menipis, kategori, dan SOP populer.
-- `/stok [kata_kunci]`: Menampilkan seluruh stok atau hasil pencarian nama/kode/kategori barang.
-- `/menipis`: Menampilkan item yang jumlahnya `<= min_stock`.
-- `/tanya <pertanyaan>`: Memicu pencarian Q&A lokal secara eksplisit.
-- **Khusus Admin Gudang (`ADMIN_IDS`)**:
-  - `/tambah_stok <KODE> <JUMLAH> [catatan]`: Menambah stok dan mencatat mutasi barang masuk.
-  - `/keluar_stok <KODE> <JUMLAH> [catatan]`: Mengurangi stok (mencegah stok minus) dan mencatat pengeluaran.
-  - `/tambah_faq <Kategori> | <Pertanyaan> | <kata1,kata2> | <Jawaban>`: Menambah pengetahuan baru langsung dari Telegram tanpa edit kode.
-  - `/reload_kb`: Memuat ulang `knowledge/agri_kb.json` tanpa restart bot.
+- **Menu Cepat Persisten (`ReplyKeyboardMarkup`)**: Tombol permanen di bawah kolom ketik (`Stok Menipis`, `Semua Stok`, `Kategori Barang`, `Topik & SOP`, `Contoh Tanya`, `Bantuan`, plus `Ringkasan Gudang` dan `Reload KB` untuk admin).
+- **Kartu HTML & Gauge Stok (`ui.py`)**: Ringkasan gudang, indikator `[######] AMAN` / `[##----] MENIPIS`, dan detail barang dengan tombol aksi cepat admin (`-5`, `-1`, `+1`, `+5`, `+10`).
+- **Browser Kategori & SOP Berhalaman**: Menjelajahi 29+ topik SOP dalam halaman 5 item (`<< Sebelumnya` / `Berikutnya >>`) dengan filter per kategori.
+- **Tombol Pertanyaan Terkait**: Setiap jawaban Q&A menyertakan tombol topik terkait dan detail barang agar pengguna bisa lanjut menelusuri tanpa mengetik ulang.
+- **Auto-reply chat pribadi & grup**: Membalas pertanyaan teks biasa di private chat, serta mention/reply/awalan `?` di grup.
+- `/start`, `/topik`, `/stok [kata_kunci]`, `/menipis`, `/tanya <pertanyaan>`, `/help`.
+- **Khusus Admin Gudang (`ADMIN_IDS`)**: `/tambah_stok`, `/keluar_stok`, `/tambah_faq`, dan `/reload_kb`.
 
 ## 4. Instalasi & Menjalankan Lokal (Windows 11)
 

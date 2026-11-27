@@ -168,6 +168,35 @@ class AgriDatabase:
             ).fetchall()
         return [self._to_item(r) for r in rows]
 
+    def get_item_by_code(self, code: str) -> Optional[InventoryItem]:
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM inventory_items WHERE upper(code) = upper(?)",
+                (code.strip(),),
+            ).fetchone()
+        return self._to_item(row) if row else None
+
+    def get_inventory_summary(self) -> dict[str, object]:
+        with self._connect() as conn:
+            total_items = conn.execute("SELECT COUNT(*) FROM inventory_items").fetchone()[0]
+            low_count = conn.execute(
+                "SELECT COUNT(*) FROM inventory_items WHERE quantity <= min_stock"
+            ).fetchone()[0]
+            total_qa = conn.execute("SELECT COUNT(*) FROM qa_logs").fetchone()[0]
+            cat_rows = conn.execute(
+                "SELECT category, COUNT(*) AS cnt FROM inventory_items GROUP BY category"
+            ).fetchall()
+            recent_moves = conn.execute(
+                "SELECT item_code, delta, new_quantity, reason, created_at FROM stock_movements ORDER BY id DESC LIMIT 5"
+            ).fetchall()
+        return {
+            "total_items": int(total_items),
+            "low_count": int(low_count),
+            "total_qa": int(total_qa),
+            "by_category": {r["category"]: int(r["cnt"]) for r in cat_rows},
+            "recent_moves": [dict(r) for r in recent_moves],
+        }
+
     def adjust_stock(
         self, code: str, delta: float, actor_id: int, reason: str
     ) -> InventoryItem:

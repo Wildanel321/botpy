@@ -32,7 +32,8 @@ class AnswerResult:
     text: str
     source: str
     confidence: float
-    suggestions: list[str]
+    suggestions: list[tuple[str, str]]
+    matched_codes: list[str] = ()
 
 
 def _tokenize(text: str) -> list[str]:
@@ -156,6 +157,7 @@ class LocalKnowledgeEngine:
                 source="Inventaris Gudang",
                 confidence=0.95,
                 suggestions=[],
+                matched_codes=[it.code for it in low_items[:4]],
             )
 
         # Intent 2: Specific item or category stock query
@@ -199,6 +201,7 @@ class LocalKnowledgeEngine:
                 source="Inventaris Gudang",
                 confidence=0.90,
                 suggestions=[],
+                matched_codes=[it.code for it in top_items],
             )
 
         return None
@@ -301,7 +304,7 @@ class LocalKnowledgeEngine:
         if ranked and ranked[0][1] >= self.config.min_confidence:
             best_faq, best_score = ranked[0]
             suggestions = [
-                faq.question for faq, score in ranked[1:] if score >= 0.12
+                (faq.id, faq.question) for faq, score in ranked[1:] if score >= 0.12
             ]
             answer_text = f"[{best_faq.category}] {best_faq.question}\n\n{best_faq.answer}"
 
@@ -321,12 +324,12 @@ class LocalKnowledgeEngine:
             )
 
         # Fallback: suggest closest topics from local knowledge base.
-        fallback_suggestions = [faq.question for faq, _ in ranked[:3]]
+        fallback_suggestions = [(faq.id, faq.question) for faq, _ in ranked[:3]]
         return AnswerResult(
             text=(
                 "Maaf, pertanyaan Anda belum cocok dengan entri spesifik di knowledge lokal.\n"
                 "Coba gunakan kata kunci seperti 'stok urea', 'stok menipis', "
-                "'simpan pupuk', 'rawat sprayer', atau lihat topik di bawah ini."
+                "'simpan pupuk', 'rawat sprayer', atau pilih topik terkait di bawah ini."
             ),
             source="Fallback Lokal",
             confidence=round(ranked[0][1], 3) if ranked else 0.0,
