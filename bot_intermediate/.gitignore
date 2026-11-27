@@ -1,0 +1,26 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# SQLite & runtime artifacts
+data/
+logs/
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+.DS_Store
+Thumbs.db
