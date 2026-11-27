@@ -213,3 +213,9 @@ class BroadcastQueueWorker:
             await self.bot.send_message(chat_id=job.created_by, text=summary)
         except TelegramError as exc:
             logger.warning("Gagal mengirim ringkasan job #%s: %s", job.id, exc)
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

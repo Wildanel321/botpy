@@ -12,6 +12,7 @@ from telegram.ext import (
     filters,
 )
 
+from attribution import verify_attribution
 from config import load_config
 from database import SalesDatabase
 from handlers import (
@@ -30,6 +31,7 @@ from handlers import (
 
 
 def main() -> None:
+    verify_attribution()
     config = load_config()
     fmt = logging.Formatter("%(asctime)s | %(levelname)-8s | %(name)s | %(message)s")
     fh = RotatingFileHandler(config.log_path, maxBytes=2_000_000, backupCount=3, encoding="utf-8")
@@ -64,3 +66,9 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

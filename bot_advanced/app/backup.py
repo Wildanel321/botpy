@@ -111,3 +111,9 @@ def create_backup(settings, repo) -> BackupResult:
         backend=repo.backend_name,
         created_at=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
     )
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

@@ -296,3 +296,9 @@ class AgriDatabase:
             notes=row["notes"],
             updated_at=row["updated_at"],
         )
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

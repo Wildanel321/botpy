@@ -98,3 +98,9 @@ def parse_schedule_input(raw: str, tz) -> datetime:
     if dt_utc <= datetime.now(timezone.utc):
         raise ValueError("Waktu jadwal harus berada di masa depan.")
     return dt_utc
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

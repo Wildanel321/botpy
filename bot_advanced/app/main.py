@@ -6,6 +6,7 @@ import time
 from telegram import Update
 from telegram.ext import Application, CallbackQueryHandler, CommandHandler
 
+from app.attribution import verify_attribution
 from app.config import BASE_DIR, Settings, load_settings
 from app.db.repository import DatabaseRepository
 from app.handlers.admin import admins_command, setrole_command
@@ -85,6 +86,7 @@ def build_application(settings: Settings) -> Application:
 
 
 def run() -> None:
+    verify_attribution()
     settings = load_settings()
     configure_logging(settings.log_dir, settings.log_level, settings.bot_token)
     app = build_application(settings)
@@ -94,3 +96,9 @@ def run() -> None:
         extra={"event": "boot"},
     )
     app.run_polling(allowed_updates=Update.ALL_TYPES, drop_pending_updates=True)
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

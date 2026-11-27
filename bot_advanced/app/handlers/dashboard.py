@@ -120,3 +120,9 @@ async def backup_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         f"- Backend: {result.backend}\n"
         f"- SHA-256: {result.sha256[:16]}..."
     )
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

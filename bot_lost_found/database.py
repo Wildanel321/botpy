@@ -206,3 +206,9 @@ class LostFoundDatabase:
             status=row["status"],
             created_at=row["created_at"],
         )
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

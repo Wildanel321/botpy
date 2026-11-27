@@ -37,3 +37,9 @@ def validate_broadcast_payload(text: str) -> tuple[bool, str]:
             f"Pesan terlalu panjang ({len(cleaned)} karakter). Maksimal 4096 karakter.",
         )
     return True, cleaned
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

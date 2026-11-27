@@ -75,3 +75,9 @@ def _render_qris_card(payload: str, merchant_name: str, is_demo: bool) -> bytes:
     buf = io.BytesIO()
     card.save(buf, format="PNG")
     return buf.getvalue()
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

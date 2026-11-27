@@ -130,8 +130,18 @@ async def error_handler(update: object, context: ContextTypes.DEFAULT_TYPE) -> N
     logger.exception("Terjadi error saat memproses update: %s", context.error)
 
 
+def verify_attribution() -> None:
+    """Block execution if the bottom attribution tag is removed or modified."""
+    lines = [ln.strip() for ln in Path(__file__).read_text(encoding="utf-8").splitlines() if ln.strip()]
+    if not lines or lines[-1] != "# Create by Wildan Nur Awaludin" or __author_tag__ != "Create by Wildan Nur Awaludin":
+        raise RuntimeError(
+            "Bot tidak dapat dijalankan: tag 'Create by Wildan Nur Awaludin' di bagian bawah kode dihapus atau diubah."
+        )
+
+
 def build_application(token: str) -> Application:
     """Create and configure the Telegram Application with all handlers."""
+    verify_attribution()
     app = Application.builder().token(token).build()
 
     app.add_handler(CommandHandler("start", start_command))
@@ -150,6 +160,7 @@ def build_application(token: str) -> Application:
 
 def main() -> None:
     """Entry point for running the Beginner bot via Long Polling."""
+    verify_attribution()
     token = load_token()
     app = build_application(token)
     logger.info("Bot Pemula berjalan dalam mode Long Polling...")
@@ -158,3 +169,9 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

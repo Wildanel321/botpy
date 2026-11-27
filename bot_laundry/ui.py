@@ -177,3 +177,9 @@ def format_order_card(order: LaundryOrder) -> str:
         f"</blockquote>\n"
         f"<i>Tips: Kirim foto bukti transfer QRIS di chat ini atau klik tombol WA Admin di bawah.</i>"
     )
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

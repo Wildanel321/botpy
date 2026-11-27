@@ -119,3 +119,9 @@ def load_settings(env_file: Path | None = None) -> Settings:
         log_dir=log_dir,
         log_level=os.getenv("LOG_LEVEL", "INFO").strip().upper(),
     )
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

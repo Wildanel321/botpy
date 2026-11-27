@@ -79,3 +79,9 @@ def load_config() -> Config:
         ai_api_key=os.getenv("AI_API_KEY", "").strip(),
         ai_timeout_sec=float(os.getenv("AI_TIMEOUT_SEC", "10")),
     )
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

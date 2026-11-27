@@ -110,6 +110,12 @@ async def callback_router(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         await query.answer("Daftar job dimuat")
         text, scheduled_ids = format_jobs_list(repo)
         await _safe_edit(query, text, reply_markup=jobs_keyboard(scheduled_ids))
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin
         return
 
     if data.startswith("jobs:cancel:"):
@@ -125,3 +131,9 @@ async def callback_router(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
             await query.answer(f"Job #{job_id} tidak dapat dibatalkan.", show_alert=True)
         text, scheduled_ids = format_jobs_list(repo)
         await _safe_edit(query, text, reply_markup=jobs_keyboard(scheduled_ids))
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

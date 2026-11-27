@@ -6,6 +6,7 @@ from logging.handlers import RotatingFileHandler
 from telegram import Update
 from telegram.ext import Application, CommandHandler
 
+from attribution import verify_attribution
 from config import Config, load_config
 from database import Database
 from handlers import (
@@ -61,6 +62,7 @@ def build_application(config: Config, db: Database) -> Application:
 
 
 def main() -> None:
+    verify_attribution()
     config = load_config()
     setup_logging(config)
     logger = logging.getLogger("bot_intermediate")
@@ -79,3 +81,9 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

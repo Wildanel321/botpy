@@ -86,3 +86,9 @@ def configure_logging(log_dir: Path, log_level: str, bot_token: str) -> None:
 
     # Suppress verbose httpx request URLs that include the bot token path.
     logging.getLogger("httpx").setLevel(logging.WARNING)
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin

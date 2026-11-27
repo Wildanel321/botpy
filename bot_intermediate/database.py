@@ -257,3 +257,9 @@ class Database:
             last_seen_at=row["last_seen_at"],
             interaction_count=int(row["interaction_count"]),
         )
+
+
+__author_tag__ = "Create by Wildan Nur Awaludin"
+if __author_tag__ != "Create by Wildan Nur Awaludin":
+    raise RuntimeError("Attribution tag tidak valid.")
+# Create by Wildan Nur Awaludin
